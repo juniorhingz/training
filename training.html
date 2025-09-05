@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Complete App</title>
+    <link rel="stylesheet" href="training.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header id="app-header" class="hidden">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>FitTrack</span>
+            </div>
+            <div class="user-info">
+                <span>Welcome, <span id="user-name">User</span>!</span>
+                <button id="logout-btn" class="btn btn-logout">Logout</button>
+            </div>
+        </header>
+
+        <div id="app-content" class="app-content hidden">
+            <div class="sidebar">
+                <h3>Training Menu</h3>
+                <div class="nav-item active" data-target="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-target="workouts">
+                    <i class="fas fa-running"></i>
+                    <span>Workouts</span>
+                </div>
+                <div class="nav-item" data-target="progress">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Progress</span>
+                </div>
+                <div class="nav-item" data-target="nutrition">
+                    <i class="fas fa-apple-alt"></i>
+                    <span>Nutrition</span>
+                </div>
+                <div class="nav-item" data-target="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div id="dashboard" class="content-section active">
+                    <div class="welcome-banner">
+                        <h1>Welcome back, <span id="banner-user-name">User</span>!</h1>
+                        <p>Ready for today's workout? You're making great progress!</p>
+                    </div>
+
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <i class="fas fa-fire"></i>
+                            <h3>CALORIES BURNED</h3>
+                            <div class="value">1,240</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-walking"></i>
+                            <h3>STEPS TODAY</h3>
+                            <div class="value">8,567</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-heart"></i>
+                            <h3>HEART RATE</h3>
+                            <div class="value">72 bpm</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-trophy"></i>
+                            <h3>ACTIVE DAYS</h3>
+                            <div class="value">14/30</div>
+                        </div>
+                    </div>
+
+                    <h2>Recommended Workouts</h2>
+                    
+                    <div class="workout-card">
+                        <div class="workout-thumbnail">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="workout-info">
+                            <h3>Cardio Blast</h3>
+                            <p>30-minute high intensity cardio workout to boost your metabolism</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 65%"></div>
+                            </div>
+                            <p>65% completed</p>
+                        </div>
+                        <div class="workout-actions">
+                            <button class="btn">Continue</button>
+                        </div>
+                    </div>
+                    
+                    <div class="workout-card">
+                        <div class="workout-thumbnail">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <div class="workout-info">
+                            <h3>Upper Body Strength</h3>
+                            <p>Build muscle and increase strength with this focused workout</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 30%"></div>
+                            </div>
+                            <p>30% completed</p>
+                        </div>
+                        <div class="workout-actions">
+                            <button class="btn">Start</button>
+                        </div>
+                    </div>
+                    
+                    <div class="workout-card">
+                        <div class="workout-thumbnail">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <div class="workout-info">
+                            <h3>Yoga & Flexibility</h3>
+                            <p>Improve flexibility and reduce stress with this calming routine</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 80%"></div>
+                            </div>
+                            <p>80% completed</p>
+                        </div>
+                        <div class="workout-actions">
+                            <button class="btn">Resume</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="workouts" class="content-section">
+                    <h2>Your Workout Programs</h2>
+                    <p>Select from your available workout programs or create a new one.</p>
+                </div>
+                
+                <div id="progress" class="content-section">
+                    <h2>Your Progress</h2>
+                    <p>Track your fitness journey and see how far you've come.</p>
+                </div>
+                
+                <div id="nutrition" class="content-section">
+                    <h2>Nutrition Plans</h2>
+                    <p>Find meal plans and nutrition advice to support your training.</p>
+                </div>
+                
+                <div id="profile" class="content-section">
+                    <h2>Your Profile</h2>
+                    <p>Manage your account settings and personal information.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="auth-forms">
+            <div id="login-form" class="auth-container">
+                <h2>Login to FitTrack</h2>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password">
+                </div>
+                <div id="login-error" class="error-message">Invalid email or password</div>
+                <button id="login-btn" class="btn-primary">Login</button>
+                <div class="switch-form">
+                    Don't have an account? <a id="show-register">Register</a>
+                </div>
+            </div>
+            
+            <div id="register-form" class="auth-container" style="display: none;">
+                <h2>Create an Account</h2>
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" placeholder="Create a password">
+                </div>
+                <div id="register-error" class="error-message">Please fill all fields correctly</div>
+                <div id="register-success" class="success-message">Registration successful! You can now login.</div>
+                <button id="register-btn" class="btn-primary">Register</button>
+                <div class="switch-form">
+                    Already have an account? <a id="show-login">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
